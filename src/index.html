@@ -1,13 +1,168 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <title>SpaceAngularproject</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta charset="utf-8" />
+  <base href="/" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SPACE 1</title>
+  <link rel="icon" type="image/webp" href="assets/images/logo/favicon.webp" sizes="any">
+  <meta name="description"
+    content="Welcome and highlights. SPACE 1, International Centre for Advanced Space Science &amp; Cosmic Research." />
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/homeslider.css" />
+  <link rel="stylesheet" href="assets/css/experience-video.css" />
+  <link rel="stylesheet" href="assets/css/legal.css" />
+  <style>
+    .home-events {
+      position: relative;
+      overflow: hidden;
+      padding-top: clamp(56px, 7vw, 96px);
+      padding-bottom: clamp(56px, 7vw, 96px);
+    }
+
+    .home-events .events-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      column-gap: clamp(32px, 6vw, 96px);
+      align-items: center;
+    }
+
+    .home-events .events-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .home-events .events-title h2 {
+      margin-bottom: 18px;
+    }
+
+    .home-events .events-body .lead {
+      margin-top: 0;
+      max-width: 60ch;
+    }
+
+    .home-events .events-body .text-link {
+      display: inline-block;
+      margin-top: 24px;
+    }
+
+    /* ---- planet visual ---- */
+    .home-events .events-visual {
+      position: relative;
+      width: min(100%, 360px);
+      aspect-ratio: 1;
+      justify-self: start;
+      order: -1;
+    }
+
+    .home-events .ev-planet {
+      position: absolute;
+      inset: 32%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 30%, rgba(255, 236, 200, 0.95) 0%, #d4a85c 28%, #7a5426 62%, #2a1a0a 100%);
+      box-shadow:
+        0 0 40px rgba(212, 168, 92, 0.45),
+        0 0 120px rgba(212, 168, 92, 0.18),
+        inset -14px -18px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .home-events .ev-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      animation: evSpin linear infinite;
+    }
+
+    .home-events .ev-ring-1 {
+      inset: 18%;
+      animation-duration: 14s;
+    }
+
+    .home-events .ev-ring-2 {
+      inset: 2%;
+      border-style: dashed;
+      border-color: rgba(212, 168, 92, 0.25);
+      animation-duration: 26s;
+      animation-direction: reverse;
+    }
+
+    .home-events .ev-moon {
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      margin-left: -5px;
+      border-radius: 50%;
+      background: #e8ecf5;
+      box-shadow: 0 0 12px rgba(232, 236, 245, 0.8);
+    }
+
+    .home-events .ev-moon-gold {
+      width: 8px;
+      height: 8px;
+      margin-left: -4px;
+      top: -4px;
+      background: #d4a85c;
+      box-shadow: 0 0 12px rgba(212, 168, 92, 0.9);
+    }
+
+    @keyframes evSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .home-events .events-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .home-events .events-visual {
+        width: min(70%, 260px);
+        margin-top: 40px;
+        justify-self: center;
+        order: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .home-events .ev-ring {
+        animation: none;
+      }
+    }
+
+    /* Hide decorative visual on mobile */
+    @media (max-width: 767px) {
+      .home-events .events-visual {
+        display: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/css/mobile.css" />
+  <link rel="stylesheet" href="assets/css/typography.css" />
+
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
 </head>
+
 <body>
   <app-root></app-root>
+
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/video-lazy.js" defer></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/homeslider.js" defer></script>
 </body>
+
 </html>

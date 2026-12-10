@@ -1,0 +1,80 @@
+/* SPACE MEDICINE page: video / dark alternating sections, scoped to this page. */
+main[data-page="medicine"] .med-video-section,
+main[data-page="medicine"] .med-plain-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(86px, 10vw, 150px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+main[data-page="medicine"] .med-video-section { min-height: 520px; background: #070b11; }
+main[data-page="medicine"] .med-plain-section { background: #0a0e16; }
+main[data-page="medicine"] .med-video-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+main[data-page="medicine"] .med-video-bg video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+main[data-page="medicine"] .med-video-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(3, 6, 12, 0.9), rgba(3, 6, 12, 0.6) 60%, rgba(3, 6, 12, 0.3)),
+    linear-gradient(0deg, rgba(3, 6, 12, 0.5), transparent 70%);
+}
+main[data-page="medicine"] .med-copy { max-width: 780px; }
+main[data-page="medicine"] .med-copy h2 { margin-bottom: 22px; color: #fff; }
+main[data-page="medicine"] .med-copy p { color: #e0e6ef; }
+main[data-page="medicine"] .med-video-section .card {
+  background: rgba(8, 13, 21, 0.72);
+  border-color: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+}
+/* Research focus: numbered cards with a large index */
+main[data-page="medicine"] .focus-card .focus-num {
+  font:600 clamp(30px, 3.4vw, 25px) / 1 var(--font-display);
+  letter-spacing: -0.04em;
+  color: var(--color-accent);
+}
+main[data-page="medicine"] .focus-card ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+main[data-page="medicine"] .focus-card li {
+  padding: 5px 9px;
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+   font-size: 11px !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #c3cbd3;
+}
+main[data-page="medicine"] .focus-card.is-wide { grid-column: span 2; }
+@media (max-width: 1000px) {
+  main[data-page="medicine"] .focus-card.is-wide { grid-column: auto; }
+}
+/* Vision quote band */
+main[data-page="medicine"] #medicine-vision .quote { max-width: 30ch; color: #fff; }
+main[data-page="medicine"] #medicine-vision .lead { color: #e0e5ed; }
+@media (max-width: 760px) {
+  main[data-page="medicine"] .med-video-section { min-height: auto; padding-block: 72px; }
+  main[data-page="medicine"] .med-video-section::before { background: rgba(3, 6, 12, 0.82); }
+}
+@media (prefers-reduced-motion: reduce) {
+  main[data-page="medicine"] .med-video-bg video { display: none; }
+}

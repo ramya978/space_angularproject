@@ -1,0 +1,241 @@
+/* ---------- Shared: text + visual layout ---------- */
+.kh-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+}
+
+.kh-layout .section-head {
+    margin-bottom: 0;
+}
+
+.kh-visual {
+    width: 100%;
+    max-width: 480px;
+    justify-self: end;
+}
+
+.kh-layout.is-flipped .kh-visual {
+    order: -1;
+    justify-self: start;
+}
+
+.kh-visual svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* ---------- Space Science Articles: topic orbit ---------- */
+.to-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+}
+
+.to-ring {
+    position: absolute;
+    border-radius: 50%;
+    animation: toSpin 40s linear infinite;
+}
+
+.to-ring.r1 {
+    inset: 9%;
+    border: 1px dashed rgba(212, 168, 92, 0.35);
+}
+
+.to-ring.r2 {
+    inset: 28%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    animation-duration: 14s;
+    animation-direction: reverse;
+}
+
+.to-ring.r2::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-radius: 50%;
+    background: #e8ecf5;
+    box-shadow: 0 0 10px rgba(232, 236, 245, 0.8);
+}
+
+@keyframes toSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.to-item {
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+
+.to-item.t {
+    left: 50%;
+    top: 0;
+}
+
+.to-item.r {
+    left: 100%;
+    top: 50%;
+}
+
+.to-item.b {
+    left: 50%;
+    top: 100%;
+}
+
+.to-item.l {
+    left: 0;
+    top: 50%;
+}
+
+.to-item span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    white-space: nowrap;
+    font-size: 0.78em;
+    letter-spacing: 0.04em;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(12, 16, 24, 0.85);
+    backdrop-filter: blur(6px);
+    animation: toSpin 40s linear infinite reverse;
+}
+
+.to-item span::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #d4a85c;
+    box-shadow: 0 0 8px rgba(212, 168, 92, 0.9);
+}
+
+.to-item.is-gold span {
+    border-color: rgba(212, 168, 92, 0.55);
+}
+
+.to-planet {
+    position: absolute;
+    inset: 37%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, #ffecc8 0%, #d4a85c 30%, #7a5426 65%, #2a1a0a 100%);
+    box-shadow: 0 0 50px rgba(212, 168, 92, 0.45), 0 0 140px rgba(212, 168, 92, 0.15),
+        inset -14px -18px 30px rgba(0, 0, 0, 0.55);
+    animation: toBreathe 6s ease-in-out infinite;
+}
+
+@keyframes toBreathe {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+/* ---------- Cosmic Discoveries: spiral galaxy ---------- */
+.gx-spin {
+    transform-origin: 220px 170px;
+    animation: gxSpin 70s linear infinite;
+}
+
+@keyframes gxSpin {
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+.gx-core {
+    animation: gxCore 5s ease-in-out infinite;
+    transform-origin: 220px 170px;
+}
+
+@keyframes gxCore {
+
+    0%,
+    100% {
+        opacity: 0.85;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+.gx-tw {
+    animation: gxTw 2.6s ease-in-out infinite alternate;
+}
+
+.gx-tw:nth-of-type(3n) {
+    animation-delay: 0.9s;
+}
+
+.gx-tw:nth-of-type(3n+1) {
+    animation-delay: 1.7s;
+}
+
+@keyframes gxTw {
+    from {
+        opacity: 0.2;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.gx-bg {
+    animation: gxTw 3s ease-in-out infinite alternate;
+}
+
+@media (max-width: 960px) {
+    .kh-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kh-layout.is-flipped .kh-visual {
+        order: 0;
+    }
+
+    .kh-visual,
+    .kh-layout.is-flipped .kh-visual {
+        justify-self: center;
+        max-width: 400px;
+    }
+}
+
+/* Hide decorative visuals on mobile */
+@media (max-width: 767px) {
+    .kh-visual {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .to-ring,
+    .to-item span,
+    .to-planet,
+    .gx-spin,
+    .gx-core,
+    .gx-tw,
+    .gx-bg {
+        animation: none;
+    }
+}

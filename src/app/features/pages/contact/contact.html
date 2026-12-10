@@ -1,0 +1,141 @@
+  <main data-page="contact">
+    <section class="hero">
+      <div class="hero-media">
+        <video class="lazy-video hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"
+          tabindex="-1" data-video="assets/space_video/13442864_1920_1080_60fps.mp4">
+        </video>
+      </div>
+      <div class="wrap" style="max-width: 100%;    padding-bottom: 24px;">
+        <p class="eyebrow"  style="    margin-bottom: 12px;">Contact Us</p>
+        <h1 style="max-width: 100%; ">Talk to our SPACE 1 team</h1>
+        <p class="lead" style="    max-width: 100%;    margin-bottom: 19px;
+    margin-top: 19px;">
+          Choose the topic that fits your question and we will direct it to the <br> right person.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn btn-solid" href="contact#contact-form">Send an enquiry</a>
+        </div>
+      </div>
+
+      <span class="scroll-cue"></span>
+    </section>
+
+    <section class="submenu-section">
+      <div class="wrap">
+        <nav class="submenu" aria-label="Contact Us sections">
+          <h2 data-reveal>Contact Us</h2>
+          <p class="submenu-sub" data-reveal>Enquiries and location</p>
+          <ul data-stagger>
+            <li><a href="#contact-form">Send an Enquiry</a></li>
+            <li><a href="#contact-details">Location and Contact Details</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+    <section class="section" id="contact-form">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Contact Us</p>
+          <h2>Send an Enquiry</h2>
+        </div>
+        <div class="panel-box" data-reveal>
+          <div class="select-field" style="    margin: 0 0 7px;" [class.error]="error('enquiryType')">
+            <label class="select-field__label" for="contact-enquiry-type">Choose your enquiry type:</label>
+            <div class="select-wrapper">
+              <select class="select-element" id="contact-enquiry-type" [formControl]="form.controls.enquiryType"
+                [attr.aria-invalid]="error('enquiryType') ? 'true' : null" aria-describedby="error-enquiry-type">
+                <option value="">Select enquiry type</option>
+                @for (t of lists.enquiryTypes; track t.value) {
+                  <option [value]="t.label">{{ t.label }}</option>
+                }
+              </select>
+              <span class="select-arrow"></span>
+            </div>
+            <span class="input-error" id="error-enquiry-type" aria-live="polite">{{ error('enquiryType') }}</span>
+          </div>
+          <div class="panel-body" #panelBody style="padding: 0;">
+            <form class="form" [formGroup]="form" (ngSubmit)="onSubmit()" style="margin-top: 0;">
+              <div class="input-group" [class.error]="error('name')">
+                <label for="contact-name">Full name</label>
+                <input id="contact-name" formControlName="name" autocomplete="name" maxlength="250"
+                  [attr.aria-invalid]="error('name') ? 'true' : null" aria-describedby="error-name" />
+                <span class="input-error" id="error-name">{{ error('name') }}</span>
+              </div>
+              <div class="input-group" [class.error]="error('email')">
+                <label for="contact-email">Email</label>
+                <input id="contact-email" formControlName="email" type="email" autocomplete="email" maxlength="250"
+                  [attr.aria-invalid]="error('email') ? 'true' : null" aria-describedby="error-email" />
+                <span class="input-error" id="error-email">{{ error('email') }}</span>
+              </div>
+              <div class="phone-row" [class.error]="error('phone')">
+                <label for="contact-phone">Phone number</label>
+                <div class="phone-input">
+                  <select id="contact-phone-code" formControlName="phoneCode" aria-label="Country code">
+                    @for (c of lists.countryCodes; track $index) {
+                      <option [value]="c.code">{{ c.code }}</option>
+                    }
+                  </select>
+                  <input id="contact-phone" formControlName="phone" type="tel" inputmode="numeric" autocomplete="tel"
+                    [maxLength]="phoneMax" placeholder="Enter phone number" (input)="onPhoneInput()"
+                    [attr.aria-invalid]="error('phone') ? 'true' : null" aria-describedby="error-phone" />
+                </div>
+                <span class="input-error" id="error-phone">{{ error('phone') }}</span>
+              </div>
+              <div class="input-group" [class.error]="error('occupation')">
+                <label for="contact-occupation">Occupation</label>
+                <input id="contact-occupation" formControlName="occupation" autocomplete="organization-title"
+                  maxlength="50" [attr.aria-invalid]="error('occupation') ? 'true' : null"
+                  aria-describedby="error-occupation" />
+                <span class="input-error" id="error-occupation">{{ error('occupation') }}</span>
+              </div>
+
+              <div class="input-group full" [class.error]="error('message')">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" formControlName="message" [maxLength]="messageMax"
+                  [attr.aria-invalid]="error('message') ? 'true' : null" aria-describedby="error-message"></textarea>
+                @let len = form.controls.message.value.length;
+                <small class="char-count" aria-live="polite" [class.is-short]="len > 0 && len < messageMin"
+                  [class.is-full]="len >= messageMax">Min {{ messageMin }} · {{ len }} / {{ messageMax }} characters</small>
+                <span class="input-error" id="error-message">{{ error('message') }}</span>
+              </div>
+              <div class="full">
+                <button class="btn btn-solid" type="submit" [disabled]="sending()">Send enquiry</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section is-alt" id="contact-details">
+      <div class="wrap">
+        <div class="split1 no-image">
+          <div data-reveal>
+            <p class="eyebrow">Contact Us</p>
+            <h2>Location and Contact Details</h2>
+            <ul class="bullets" data-stagger style="margin-top: 20px">
+              <li>Official contact details and registered office will be published once confirmed.</li>
+              <li>Visit information for any future physical facility will follow when premises are operational.</li>
+            </ul>
+          </div>
+          <dl class="definition-list" style="margin-top: 0" data-reveal>
+            <div>
+              <dt> Email</dt>
+              <dd ><span style="border-right: 1px solid gray;padding-right: 20px;">info@space-1.space</span><span style="padding-left: 20px;">space.in@proton.me</span></dd>
+               
+            </div>
+           
+            <!-- <div>
+                <dt>Opening hours</dt>
+                <dd data-config="hours">Monday to Friday, 9:00 to 17:00</dd>
+              </div> -->
+          </dl>
+        </div>
+      </div>
+    </section>
+    <a class="next-page" routerLink="/">
+      <div class="wrap">
+        <small>Continue exploring</small>
+        <h2>Home &rarr;</h2>
+      </div>
+    </a>
+  </main>

@@ -1,0 +1,119 @@
+/* Future Space Industries: alternate full-width video/image sections with solid dark sections. */
+.industry-video-section,
+.industry-plain-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 480px;
+  padding-block: clamp(86px, 10vw, 150px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.industry-video-section {
+  display: flex;
+  align-items: center;
+  background: #070b11 !important;
+}
+.industry-plain-section { background: #0a0e16 !important; }
+
+/* Background media (video or image) */
+.industry-video-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background: #070b11;
+}
+.industry-video-bg video,
+.industry-video-bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Darkening layer so text stays readable */
+.industry-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(3, 6, 12, 0.9), rgba(3, 6, 12, 0.65) 55%, rgba(3, 6, 12, 0.3)),
+    linear-gradient(0deg, rgba(3, 6, 12, 0.55), transparent 70%);
+}
+#industries-mining .industry-video-overlay,
+#industries-cities .industry-video-overlay {
+  background:
+    linear-gradient(270deg, rgba(3, 6, 12, 0.9), rgba(3, 6, 12, 0.65) 55%, rgba(3, 6, 12, 0.3)),
+    linear-gradient(0deg, rgba(3, 6, 12, 0.55), transparent 70%);
+}
+#industries-startups .industry-video-overlay {
+  background: linear-gradient(180deg, rgba(3, 6, 12, 0.85), rgba(3, 6, 12, 0.6) 50%, rgba(3, 6, 12, 0.88));
+}
+
+.industry-video-section > .wrap,
+.industry-plain-section > .wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* Copy block */
+.industry-wide-copy,
+.industry-wide-copy.is-flipped { display: block; }
+.industry-wide-copy .split-copy {
+  width: 100%;
+  max-width: 780px;
+  margin: 0;
+}
+.industry-wide-copy.is-flipped .split-copy { margin-left: auto; }
+
+.industry-video-section h2,
+.industry-video-section h3,
+.industry-video-section .split-copy b,
+.industry-plain-section h2,
+.industry-plain-section h3 { color: #fff; }
+
+.industry-video-section .split-copy p,
+.industry-video-section .bullets li,
+.industry-plain-section .bullets li { color: #e0e6ef; }
+
+.industry-video-section .bullets li,
+.industry-plain-section .bullets li { border-color: rgba(255, 255, 255, 0.16); }
+
+.industry-video-section .chip { backdrop-filter: blur(8px); }
+
+.industry-video-section .card,
+.industry-plain-section .card {
+  background: rgba(8, 13, 21, 0.68);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.industry-video-section .card { backdrop-filter: blur(8px); }
+
+#industries-startups .text-link {
+  display: inline-block;
+  margin-top: 28px;
+}
+
+@media (max-width: 760px) {
+  .industry-video-section,
+  .industry-plain-section {
+    min-height: auto;
+    padding-block: 72px;
+  }
+  .industry-video-overlay,
+  #industries-mining .industry-video-overlay,
+  #industries-cities .industry-video-overlay,
+  #industries-startups .industry-video-overlay { background: rgba(5, 8, 14, 0.82); }
+  .industry-wide-copy .split-copy,
+  .industry-wide-copy.is-flipped .split-copy {
+    max-width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .industry-video-bg video { display: none; }
+}
