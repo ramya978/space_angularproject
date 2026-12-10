@@ -18,6 +18,6 @@ export const routes: Routes = [{
 { path: 'knowledge-hub', loadComponent: () => import('./features/pages/knowledge-hub/knowledge-hub').then(m => m.KnowledgeHubComponent) },
 { path: 'privacy-policy', loadComponent: () => import('./features/pages/privacy-policy/privacy-policy').then(m => m.PrivacyPolicyComponent) },
 { path: 'space-medicine', loadComponent: () => import('./features/pages/space-medicine/space-medicine').then(m => m.SpaceMedicineComponent) },
+{ path: 'terms-of-use', loadComponent: () => import('./features/pages/terms-of-use/terms-of-use').then(m => m.TermsOfUseComponent) }
 
 ];
-    
