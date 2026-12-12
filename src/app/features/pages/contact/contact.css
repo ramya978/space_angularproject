@@ -1,0 +1,114 @@
+.enquiry-tabs {
+  border: 0;
+  padding: 0;
+  margin:0 0 7px;
+  min-width: 0;
+}
+
+.enquiry-tabs legend {
+  padding: 0;
+    margin-bottom: 16px;
+}
+
+#contact-form .enquiry-pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    padding: 4px 0 5px;
+}
+
+#contact-form .enquiry-pill {
+appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* min-height: 44px; */
+    padding: 6px 22px;
+    border: 1px solid rgba(181, 192, 205, .40);
+    border-radius: 999px;
+    background: transparent;
+    color: #bcc6d2;
+    font: inherit;
+    font-size: clamp(10px, 1vw, 16px);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: color .2s, background .2s, border-color .2s, transform .2s;
+}
+.phone-row .phone-input{
+    gap: 0;
+}
+#contact-form .enquiry-pill:hover {
+  border-color: #fff;
+}
+
+#contact-form .enquiry-pill[aria-pressed="true"] {
+  background: #fff;
+  border-color: #fff;
+  color: #05070d;
+}
+
+#contact-form .enquiry-pill:focus-visible {
+  outline: 2px solid #7aa2ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  #contact-form .enquiry-pill-list { gap: 10px; }
+  #contact-form .enquiry-pill { padding: 8px 16px; font-size: 13px; }
+}
+
+#contact-form .phone-code-ui {
+  position: relative;
+  flex:0 0 84px;
+}
+
+#contact-form .phone-code-trigger {
+    appearance: none;
+    width: 100%;
+    height: 100%;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid rgba(192, 203, 218, .25);
+    border-right: 1px solid rgba(192, 203, 218, .18);
+    border-radius: 10px 0 0 10px;
+    background: #101720;
+    color: #f7f9fc;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    padding: 0 9px;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+#contact-form .phone-code-trigger svg {
+  width: 16px;
+  height: 16px;
+}
+
+#contact-form .phone-code-ui select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+#contact-form .phone-code-ui select option {
+  background: #101720;
+  color: #f7f9fc;
+}
+
+#contact-form .phone-code-ui:focus-within .phone-code-trigger {
+  border-color: #dbb574;
+  box-shadow: 0 0 0 4px rgba(219, 181, 116, 0.15);
+}

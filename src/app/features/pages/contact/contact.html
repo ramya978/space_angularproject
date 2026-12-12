@@ -38,21 +38,24 @@
           <p class="eyebrow">Contact Us</p>
           <h2>Send an Enquiry</h2>
         </div>
+
+        
         <div class="panel-box" data-reveal>
-          <div class="select-field" style="    margin: 0 0 7px;" [class.error]="error('enquiryType')">
-            <label class="select-field__label" for="contact-enquiry-type">Choose your enquiry type:</label>
-            <div class="select-wrapper">
-              <select class="select-element" id="contact-enquiry-type" [formControl]="form.controls.enquiryType"
-                [attr.aria-invalid]="error('enquiryType') ? 'true' : null" aria-describedby="error-enquiry-type">
-                <option value="">Select enquiry type</option>
-                @for (t of lists.enquiryTypes; track t.value) {
-                  <option [value]="t.label">{{ t.label }}</option>
-                }
-              </select>
-              <span class="select-arrow"></span>
-            </div>
-            <span class="input-error" id="error-enquiry-type" aria-live="polite">{{ error('enquiryType') }}</span>
-          </div>
+     <fieldset class="enquiry-tabs" aria-describedby="error-enquiry-type">
+  <legend class="select-field__label">Choose your enquiry type:</legend>
+
+  <div class="enquiry-pill-list">
+    @for (t of lists.enquiryTypes; track t.value) {
+      <button type="button" class="enquiry-pill" [attr.data-value]="t.label"
+        [attr.aria-pressed]="form.controls.enquiryType.value === t.label"
+        (click)="form.controls.enquiryType.setValue(t.label)">
+        {{ t.label }}
+      </button>
+    }
+  </div>
+
+  <span class="input-error" id="error-enquiry-type" aria-live="polite">{{ error('enquiryType') }}</span>
+</fieldset>
           <div class="panel-body" #panelBody style="padding: 0;">
             <form class="form" [formGroup]="form" (ngSubmit)="onSubmit()" style="margin-top: 0;">
               <div class="input-group" [class.error]="error('name')">
@@ -69,16 +72,25 @@
               </div>
               <div class="phone-row" [class.error]="error('phone')">
                 <label for="contact-phone">Phone number</label>
-                <div class="phone-input">
-                  <select id="contact-phone-code" formControlName="phoneCode" aria-label="Country code">
-                    @for (c of lists.countryCodes; track $index) {
-                      <option [value]="c.code">{{ c.code }}</option>
-                    }
-                  </select>
-                  <input id="contact-phone" formControlName="phone" type="tel" inputmode="numeric" autocomplete="tel"
-                    [maxLength]="phoneMax" placeholder="Enter phone number" (input)="onPhoneInput()"
-                    [attr.aria-invalid]="error('phone') ? 'true' : null" aria-describedby="error-phone" />
-                </div>
+             <div class="phone-input">
+  <div class="phone-code-ui">
+    <button type="button" class="phone-code-trigger" tabindex="-1" aria-hidden="true">
+      <span class="phone-code-current">{{ form.controls.phoneCode.value }}</span>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+    <select id="contact-phone-code" formControlName="phoneCode" aria-label="Country code">
+      @for (c of lists.countryCodes; track $index) {
+        <option [value]="c.code">{{ c.code }}</option>
+      }
+    </select>
+  </div>
+
+  <input id="contact-phone" formControlName="phone" type="tel" inputmode="numeric" autocomplete="tel"
+    [maxLength]="phoneMax" placeholder="Enter phone number" (input)="onPhoneInput()"
+    [attr.aria-invalid]="error('phone') ? 'true' : null" aria-describedby="error-phone" />
+</div>
                 <span class="input-error" id="error-phone">{{ error('phone') }}</span>
               </div>
               <div class="input-group" [class.error]="error('occupation')">
@@ -95,7 +107,7 @@
                   [attr.aria-invalid]="error('message') ? 'true' : null" aria-describedby="error-message"></textarea>
                 @let len = form.controls.message.value.length;
                 <small class="char-count" aria-live="polite" [class.is-short]="len > 0 && len < messageMin"
-                  [class.is-full]="len >= messageMax">Min {{ messageMin }} · {{ len }} / {{ messageMax }} characters</small>
+                  [class.is-full]="len >= messageMax"> {{ len }} / {{ messageMax }} characters</small>
                 <span class="input-error" id="error-message">{{ error('message') }}</span>
               </div>
               <div class="full">

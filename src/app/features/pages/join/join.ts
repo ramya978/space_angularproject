@@ -104,8 +104,9 @@ export class JoinComponent implements AfterViewInit {
     return phoneMaxLength(this.form.controls.phoneCode.value);
   }
 
+  // Submit click pannina apparam mattum error kaattum
   error(name: string): string {
-    return errorFor(this.form, name, this.submitted());
+    return this.submitted() ? errorFor(this.form, name, true) : '';
   }
 
   onPhoneInput(): void {
@@ -154,7 +155,9 @@ export class JoinComponent implements AfterViewInit {
   }
 
   private focusFirstInvalid(): void {
-    const el = this.host.nativeElement.querySelector<HTMLElement>('#join-form .ng-invalid:not(form)');
+    const el = this.host.nativeElement.querySelector<HTMLElement>(
+      '#join-form .enquiry-tabs.error .enquiry-pill, #join-form .form .ng-invalid',
+    );
     if (!el) return;
     el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     el.focus({ preventScroll: true });

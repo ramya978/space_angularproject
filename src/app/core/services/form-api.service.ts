@@ -35,25 +35,12 @@ export interface ApiResponse {
 export class FormApiService {
   private readonly http = inject(HttpClient);
 
-  submitRegistration(payload: RegistrationPayload): Observable<ApiResponse> {
-    return this.post(`${API_BASE}/submit-registration.php`, payload);
+submitRegistration(payload: RegistrationPayload): Observable<ApiResponse> {
+    return this.http.post<ApiResponse>(`${API_BASE}/submit-registration.php`, payload);
   }
 
   submitEnquiry(payload: EnquiryPayload): Observable<ApiResponse> {
-    return this.post(`${API_BASE}/submit-enquiry.php`, payload);
-  }
-
-  private post(url: string, body: unknown): Observable<ApiResponse> {
-    return this.http.post<ApiResponse>(url, body).pipe(
-      catchError((err: HttpErrorResponse) => {
-        const msg =
-          err.error && typeof err.error === 'object' && err.error.message
-            ? String(err.error.message)
-            : err.status
-              ? `Server responded with status ${err.status}`
-              : 'Sorry, something went wrong. Please try again.';
-        return throwError(() => new Error(msg));
-      }),
-    );
+    return this.http.post<ApiResponse>(`${API_BASE}/submit-enquiry.php`, payload);
   }
 }
+
